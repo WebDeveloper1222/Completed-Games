@@ -1,0 +1,171 @@
+/* Zero out default margins and styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Cyberpunk Dark Gaming Background */
+body {
+    background-color: #060709;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+/* Header Styling */
+.main-header {
+    text-align: center;
+    padding: 40px 10px 10px 10px;
+    background: linear-gradient(180deg, #11141a 0%, transparent 100%);
+    z-index: 10;
+}
+
+.main-header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 6px;
+    color: #66fcf1;
+    text-shadow: 0 0 20px rgba(102, 252, 241, 0.5);
+}
+
+.main-header p {
+    font-size: 1rem;
+    color: #c5a1ff;
+    margin-top: 8px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+/* Horizontal Scroll Container */
+#game-container {
+    display: flex;
+    align-items: center;
+    gap: 80px; 
+    padding: 0 calc(50vw - 400px); 
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-grow: 1;
+    
+    scroll-snap-type: x mandatory; 
+    scroll-behavior: smooth;
+    
+    perspective: 2000px; 
+    transform-style: preserve-3d;
+    scroll-padding: 0 calc(50vw - 400px); 
+}
+
+/* Premium Sleek Scrollbar */
+#game-container::-webkit-scrollbar {
+    height: 5px;
+}
+
+#game-container::-webkit-scrollbar-track {
+    background: #060709;
+}
+
+#game-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, #66fcf1, #a370f7);
+    border-radius: 10px;
+}
+
+/* BIGGER Game Card Setup */
+.game-section {
+    flex: 0 0 auto;
+    width: 800px;       
+    height: 400px;      
+    border-radius: 24px;
+    overflow: hidden;
+    position: relative;
+    
+    background: radial-gradient(circle, #1a1f29 0%, #11141a 100%);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    
+    scroll-snap-align: center; 
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+
+    /* Scroll Driven Animation */
+    view-timeline-name: --horizontal-scroll;
+    view-timeline-axis: inline;
+    
+    animation-name: landscapeSwitchEffect;
+    animation-timeline: --horizontal-scroll;
+    animation-range: cover 0% cover 100%; 
+}
+
+/* Cinematic Slide & Zoom Switching Animation - WITH BEHIND CURVE EFFECT */
+@keyframes landscapeSwitchEffect {
+    0% {
+        transform: scale(0.8) translateX(-150px) translateZ(-250px) rotateY(15deg);
+        opacity: 0.15;
+        filter: blur(6px);
+    }
+    45%, 55% {
+        transform: scale(1) translateX(0) translateZ(0px) rotateY(0deg);
+        opacity: 1;
+        filter: blur(0px);
+        border-color: #66fcf1;
+        box-shadow: 0 35px 70px rgba(102, 252, 241, 0.2), 0 0 50px rgba(163, 112, 247, 0.15);
+    }
+    100% {
+        transform: scale(0.8) translateX(150px) translateZ(-250px) rotateY(-12deg);
+        opacity: 0.15;
+        filter: blur(6px);
+    }
+}
+
+.game-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    display: block;
+    position: relative;
+    z-index: 1;
+}
+
+.game-section h1 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    font-size: 1.6rem;
+    padding: 40px 25px 25px 25px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 2px 15px rgba(0, 0, 0, 0.9);
+    
+    background: linear-gradient(to top, rgba(6, 7, 9, 0.95) 0%, rgba(6, 7, 9, 0.4) 70%, transparent 100%);
+    color: #fff;
+    z-index: 2; 
+}
+
+/* Responsive adjustments for smaller screens/laptops */
+@media (max-width: 1024px) {
+    #game-container {
+        padding: 0 calc(50vw - 300px);
+        gap: 40px;
+        scroll-padding: 0 calc(50vw - 300px);
+    }
+    .game-section {
+        width: 600px;
+        height: 360px;
+    }
+    .game-section h1 {
+        font-size: 1.3rem;
+    }
+    .main-header h1 {
+        font-size: 2.2rem;
+    }
+    @keyframes landscapeSwitchEffect {
+        0% { transform: scale(0.75) translateX(-120px) translateZ(-300px) rotateY(30deg); opacity: 0.15; filter: blur(5px); }
+        45%, 55% { transform: scale(1) translateX(0) translateZ(0) rotateY(0deg); opacity: 1; filter: blur(0px); }
+        100% { transform: scale(0.75) translateX(120px) translateZ(-300px) rotateY(-30deg); opacity: 0.15; filter: blur(5px); }
+    }
+}
